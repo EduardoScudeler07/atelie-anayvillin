@@ -33,8 +33,8 @@ function CustomizationSection() {
           <div className="col-12 col-md-6">
             <img
               className="customization-image"
-              src="/images/produtos/terco-graca/terco-transparente-azul.png"
-              alt="Terço personalizado da coleção Graça"
+              src="/images/terco-personalizado.png"
+              alt="Terço artesanal personalizado do Ateliê Anayvillin"
               loading="lazy"
               decoding="async"
             />

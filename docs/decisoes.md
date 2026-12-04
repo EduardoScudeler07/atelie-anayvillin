@@ -1332,3 +1332,12 @@ Validação:
   a implementação entregue, substituindo propostas antigas.
 - Explicitado que redefinir a senha no Firebase não revoga
   automaticamente as sessões próprias armazenadas no D1.
+
+  ### 2026-12-04 — Nova foto da seção de personalização
+
+- Substituída a foto por terco-personalizado.png.
+- Versão editada preservada fora de site.
+- Utilizada uma cópia em public/images.
+- Imagem carregada na Home local.
+- Lint e build concluídos sem erros.
+- Publicação na prévia ainda pendente.

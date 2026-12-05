@@ -6,7 +6,7 @@ com contato pelo WhatsApp e painel administrativo protegido.
 ## Estado atual
 
 - Home, catálogo e páginas individuais publicados.
-- Acervo de produção com 29 peças publicadas em cinco coleções.
+- Acervo de produção com 31 peças publicadas em cinco coleções.
 - Cadastro, edição de rascunhos e upload de fotos pelo painel.
 - Revisão para publicar, arquivar e voltar a rascunho.
 - WhatsApp e Instagram da cliente configurados em produção.
@@ -16,16 +16,15 @@ com contato pelo WhatsApp e painel administrativo protegido.
 
 ### Coleção Infantil — atualização de dezembro de 2026
 
-- Material definido como Cristais, com personalização de nomes.
-- Descrição e foto do card da Home aprovadas.
-- Regras de cadastro e publicação testadas localmente.
-- Carrossel, formulário, filtros e páginas validados na prévia.
-- Migração 0008 aplicada nos bancos locais, de prévia e produção.
-- Dois modelos cadastrados e testados na prévia, mantidos como rascunho.
-- Publicação do código em produção e cadastro dos modelos oficiais
-  ainda pendentes.
+### Coleção Infantil — atualização de dezembro de 2026
 
-Ativar a coleção no banco não publica produtos automaticamente.
+- Material definido como Cristais, com personalização de nomes.
+- Coleção disponível no carrossel, catálogo, filtros e painel.
+- Migração 0008 aplicada nos ambientes locais, de prévia e produção.
+- Regras de cadastro e publicação verificadas em teste isolado.
+- Dois modelos publicados em produção:
+  Azul e Transparente e Rosa e Transparente.
+- Fotos, descrições, páginas e mensagens do WhatsApp conferidas.
 
 ## Escopo da V1
 
@@ -188,8 +187,7 @@ Prévia e produção usam bancos separados.
 Cada produto possui uma coleção e um material.
 As combinações permitidas são verificadas no formulário e no servidor.
 
-A inclusão de Infantil no código está validada na prévia.
-Consulte o estado da atualização antes de operar em produção.
+
 
 ## Administração do catálogo
 

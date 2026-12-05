@@ -1377,3 +1377,12 @@ Validação:
 - Conferidas as 29 peças publicadas existentes.
 - Código validado na prévia aguarda publicação em produção.
 - Dois modelos infantis ainda não cadastrados em produção.
+
+### 2026-12-05 — Coleção Infantil concluída em produção
+
+- Código publicado e carrossel e formulário conferidos.
+- Dois modelos cadastrados com fotos reais e publicados por Eduardo.
+- Coleção Infantil com duas peças; catálogo completo com 31.
+- Páginas individuais, fotos, descrições e mensagens do WhatsApp
+  conferidas no site oficial.
+- As 29 peças anteriores foram preservadas.

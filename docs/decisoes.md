@@ -1356,3 +1356,15 @@ Validação:
 - Formulário local oferece somente Cristais para Infantil.
 - Ativação na prévia e em produção ainda pendente.
 - Produtos infantis ainda não cadastrados nos bancos remotos.
+
+### 2026-12-05 — Coleção Infantil validada na prévia
+
+- Migração 0008 aplicada no banco da prévia.
+- Carrossel com seis coleções e formulário conferidos em HTTPS.
+- Dois modelos cadastrados com fotos reais e material Cristais.
+- Publicação temporária autorizada para conferência.
+- Filtro Infantil retornou duas peças.
+- Páginas individuais e mensagens do WhatsApp conferidas.
+- Combinações com Pérolas e Madeira não retornaram peças infantis.
+- Os dois modelos voltaram a rascunho ao final.
+- Ativação e cadastro em produção ainda pendentes.

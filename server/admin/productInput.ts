@@ -17,7 +17,7 @@ const collectionMaterials: Record<string, readonly string[]> = {
   luz: ['cristais'],
   graca: ['cristais'],
   raizes: ['madeira'],
-  infantil: ['perolas', 'cristais'],
+  infantil: ['cristais'],
 }
 
 class ProductInputError extends Error {

@@ -97,6 +97,9 @@ do worker no comando de inicialização.
 Esses testes usam registros próprios. Quando o cenário possui
 limpeza automática, ela é limitada aos registros criados por ele.
 
+- infantil-worker.ts: materiais permitidos, ativação da coleção
+  e regras de publicação dos modelos infantis.
+
 ## Verificações manuais com serviços reais
 
 - firebase-auth-live.ps1 e firebase-auth-live.mjs:

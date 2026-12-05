@@ -6,12 +6,26 @@ com contato pelo WhatsApp e painel administrativo protegido.
 ## Estado atual
 
 - Home, catálogo e páginas individuais publicados.
-- Acervo de 29 peças publicadas em cinco coleções.
+- Acervo de produção com 29 peças publicadas em cinco coleções.
 - Cadastro, edição de rascunhos e upload de fotos pelo painel.
 - Revisão para publicar, arquivar e voltar a rascunho.
 - WhatsApp e Instagram da cliente configurados em produção.
 - Administração do catálogo sob responsabilidade de Eduardo.
-- Infantil e conta administrativa da cliente adiados.
+- Nova foto da seção de personalização publicada e conferida.
+- Conta administrativa da cliente adiada.
+
+### Coleção Infantil — atualização de dezembro de 2026
+
+- Material definido como Cristais, com personalização de nomes.
+- Descrição e foto do card da Home aprovadas.
+- Regras de cadastro e publicação testadas localmente.
+- Carrossel, formulário, filtros e páginas validados na prévia.
+- Migração 0008 aplicada nos bancos locais, de prévia e produção.
+- Dois modelos cadastrados e testados na prévia, mantidos como rascunho.
+- Publicação do código em produção e cadastro dos modelos oficiais
+  ainda pendentes.
+
+Ativar a coleção no banco não publica produtos automaticamente.
 
 ## Escopo da V1
 
@@ -59,8 +73,8 @@ não substituem os endereços fixos acima para acessar o painel.
 - `migrations`: evolução da estrutura do banco.
 - `seeds`: cadastros iniciais executados manualmente.
 - `tests`: verificações automatizadas e bancos isolados.
-- `docs`: decisões e documentação técnica.
 - `scripts/auth`: ferramentas de preparação administrativa.
+- `docs`: decisões e documentação técnica.
 
 ## Executar localmente
 
@@ -90,6 +104,7 @@ VITE_USE_PRODUCT_API=false
 ```
 
 O arquivo `.env.example` apresenta as variáveis públicas disponíveis.
+Os dados temporários não representam necessariamente o acervo atual.
 
 ### Interface, API e painel
 
@@ -100,6 +115,12 @@ Para aplicar migrações no banco local:
 
 ```sh
 npx wrangler d1 migrations apply atelie-anayvillin-local --local --config wrangler.local.jsonc
+```
+
+Para consumir a API local, configure em `.env.local` antes de compilar:
+
+```dotenv
+VITE_USE_PRODUCT_API=true
 ```
 
 Compile a interface e inicie o ambiente completo:
@@ -114,9 +135,6 @@ Abra o endereço informado pelo Wrangler, normalmente:
 ```text
 http://127.0.0.1:8788
 ```
-
-Para consumir a API local, utilize `VITE_USE_PRODUCT_API=true`
-em `.env.local` antes de compilar.
 
 O banco local é separado dos bancos remotos. Executar migrações
 não copia o acervo de produção nem cria automaticamente um administrador.
@@ -153,7 +171,25 @@ no Cloudflare. Mantenha os segredos nos campos do tipo Secret.
 `ADMIN_LOCAL_TEST_IP` é destinado exclusivamente ao teste local
 em loopback. Não configurar em produção ou prévia remota.
 
-O vínculo D1 é chamado `DB`. Prévia e produção usam bancos separados.
+O vínculo D1 é chamado `DB`.
+Prévia e produção usam bancos separados.
+
+## Coleções e materiais
+
+| Coleção | Material |
+|---|---|
+| Essência | Pérolas |
+| Promessa | Pérolas |
+| Luz | Cristais |
+| Graça | Cristais |
+| Raízes | Madeira |
+| Infantil | Cristais |
+
+Cada produto possui uma coleção e um material.
+As combinações permitidas são verificadas no formulário e no servidor.
+
+A inclusão de Infantil no código está validada na prévia.
+Consulte o estado da atualização antes de operar em produção.
 
 ## Administração do catálogo
 
@@ -167,8 +203,8 @@ O vínculo D1 é chamado `DB`. Prévia e produção usam bancos separados.
 
 Formatos de upload: JPEG, PNG e WebP, com limite de 5 MiB por arquivo.
 
-A primeira foto é a capa. Atualmente cada peça do acervo tem uma foto.
-Não há ferramenta de exclusão ou reordenação de fotos nesta entrega.
+A primeira foto é a capa.
+Não há ferramenta de exclusão ou reordenação de fotos nesta versão.
 
 Para editar uma peça publicada, volte-a a rascunho.
 Ela sai do catálogo até ser publicada novamente.
@@ -179,6 +215,9 @@ Uma peça arquivada pode voltar a rascunho para revisão.
 Cadastros com nomes iguais recebem endereços distintos.
 Confira a coleção e a foto antes de editar ou publicar.
 
+Fotos da Home e dos cards das coleções são referências definidas
+no código e não são substituídas automaticamente pelo painel.
+
 ## Autenticação e segurança
 
 - A senha é verificada pelo Firebase e não é armazenada no D1.
@@ -187,12 +226,16 @@ Confira a coleção e a foto antes de editar ou publicar.
 - Cookie de sessão com HttpOnly, Secure e SameSite=Strict.
 - Prazo absoluto da sessão de 24 horas e limite de inatividade de 2 horas.
 - Controle de tentativas para usuário e IP.
-- Cinco falhas dentro da janela de controle geram bloqueio de 15 minutos.
+- Cinco falhas na janela de controle geram bloqueio de 15 minutos.
 - Rotas administrativas verificam autenticação.
 - Alterações verificam origem e formato da requisição.
 - Consultas SQL usam parâmetros para os dados recebidos.
 - Edição e mudanças de situação verificam a versão da peça.
 - Upload assinado no servidor, com validação antes do envio ao Cloudinary.
+
+As sessões do site são próprias. Redefinir a senha no Firebase
+não revoga automaticamente as sessões armazenadas no D1.
+Consulte o procedimento em `docs/autenticacao.md`.
 
 Não colocar senhas, tokens, segredos, backups ou SQL com dados
 administrativos no Git, no front-end ou nos logs.
@@ -214,6 +257,11 @@ O build gera os arquivos em `dist`; ele não publica o site.
 Os testes administrativos e de autenticação possuem cenários próprios.
 Utilize os bancos isolados definidos em suas configurações.
 Não aponte esses testes para produção.
+
+A coleção Infantil possui teste específico de materiais permitidos,
+requisitos de publicação, ativação e controle de versão.
+
+Organização e execução dos testes: `tests/README.md`.
 
 Foram conferidos fluxos administrativos, proteção de acesso sem sessão,
 navegação por teclado e uso em celular real.
@@ -250,16 +298,21 @@ Mudanças nas variáveis de build exigem nova compilação.
 O banco é exportado pelo Wrangler para SQL. O arquivo contém dados
 administrativos e deve ser guardado de forma privada.
 
-Em 2026-10-30, o backup foi restaurado em banco local isolado:
+Em 2026-10-30, um backup foi restaurado em banco local isolado:
 29 peças publicadas, 29 referências de imagens, nenhuma peça sem foto,
 `quick_check` sem erros e nenhuma violação de chave estrangeira retornada.
 
+Em 2026-12-05, foi exportado um novo backup de produção
+antes da aplicação da migração da Infantil.
+Essa nova exportação não representa um novo teste de restauração.
+
 O SQL não contém os arquivos das fotos. Preserve também:
+
 - fotos originais e editadas;
 - identidade visual;
 - uma cópia privada dos arquivos necessários para recuperação.
 
-O GitHub guarda o código versionado, não substitui o backup do banco
+O GitHub guarda o código versionado e não substitui o backup do banco
 nem o acervo fotográfico.
 
 Não importar um backup em produção sem conferir destino, conteúdo,
@@ -273,27 +326,26 @@ Monitorar consumo e limites nos painéis do Cloudflare, Cloudinary e Firebase.
 Não ativar faturamento, upgrades ou serviços adicionais sem autorização.
 Limites e condições dos provedores podem mudar.
 
-## Referências visuais e decisões
-
-Mockups são referências para os componentes reais, não substitutos da interface.
-Preservar fotografias, logos e arquivos originais.
-
-As decisões, aprovações e pendências estão registradas em `docs/decisoes.md`.
-Documentação complementar:
-- `docs/autenticacao.md`
-- `docs/banco-de-dados.md`
-
-Guia de operação e manutenção: `docs/operacao.md`.
-
-Organização e execução dos testes: `tests/README.md`.
-
 ## Ícone e tela inicial
 
-Os ícones em public/icons são derivados do símbolo da identidade
+Os ícones em `public/icons` são derivados do símbolo da identidade
 visual, preservando o arquivo original.
 
-O manifesto em public/site.webmanifest define nome, cores e
+O manifesto em `public/site.webmanifest` define nome, cores e
 abertura pela Home ao adicionar o site à tela inicial.
 
-O site depende de internet. Não há funcionamento offline
-nem cache de páginas por service worker.
+O site depende de internet.
+Não há funcionamento offline nem cache de páginas por service worker.
+
+## Referências visuais e documentação
+
+Mockups são referências para os componentes reais.
+Preservar fotografias, logos e arquivos originais.
+
+Documentação:
+
+- `docs/decisoes.md`: decisões, aprovações e pendências.
+- `docs/autenticacao.md`: autenticação e recuperação de acesso.
+- `docs/banco-de-dados.md`: estrutura, ambientes e migrações.
+- `docs/operacao.md`: administração e manutenção.
+- `tests/README.md`: organização e execução dos testes.

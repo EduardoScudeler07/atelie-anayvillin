@@ -1340,4 +1340,40 @@ Validação:
 - Utilizada uma cópia em public/images.
 - Imagem carregada na Home local.
 - Lint e build concluídos sem erros.
-- Publicação na prévia ainda pendente.
+- Foto aprovada na prévia e publicada em produção.
+- Imagem conferida no site oficial.
+
+### 2026-12-05 — Coleção Infantil validada localmente
+
+- Material definido como Cristais, com personalização de nomes.
+- Aprovados os modelos Azul e Transparente e Rosa e Transparente.
+- Foto azul e descrição curta aprovadas para o carrossel.
+- Regras de cadastro e publicação atualizadas.
+- Migração 0008 aplicada nos bancos locais do site e dos testes.
+- Testes da Infantil passaram, incluindo materiais incompatíveis,
+  requisitos de publicação e controle de versão.
+- Sexto card, controles e navegação conferidos localmente.
+- Formulário local oferece somente Cristais para Infantil.
+- Ativação na prévia e em produção ainda pendente.
+- Produtos infantis ainda não cadastrados nos bancos remotos.
+
+### 2026-12-05 — Coleção Infantil validada na prévia
+
+- Migração 0008 aplicada no banco da prévia.
+- Carrossel com seis coleções e formulário conferidos em HTTPS.
+- Dois modelos cadastrados com fotos reais e material Cristais.
+- Publicação temporária autorizada para conferência.
+- Filtro Infantil retornou duas peças.
+- Páginas individuais e mensagens do WhatsApp conferidas.
+- Combinações com Pérolas e Madeira não retornaram peças infantis.
+- Os dois modelos voltaram a rascunho ao final.
+- Ativação e cadastro em produção ainda pendentes.
+
+### 2026-12-05 — Banco de produção preparado para Infantil
+
+- Backup exportado para .private antes da migração.
+- Migração 0008 aplicada em produção com autorização.
+- Infantil ativa com a descrição aprovada.
+- Conferidas as 29 peças publicadas existentes.
+- Código validado na prévia aguarda publicação em produção.
+- Dois modelos infantis ainda não cadastrados em produção.

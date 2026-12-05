@@ -258,3 +258,19 @@ Referências:
 - https://developers.cloudflare.com/d1/platform/pricing/
 - https://developers.cloudflare.com/d1/platform/limits/
 - https://developers.cloudflare.com/d1/best-practices/import-export-data/
+
+## Atualização do acervo — 2026-12-05
+
+Coleção Infantil ativada e dois modelos publicados em produção,
+ambos com material Cristais.
+
+Acervo conferido:
+- Essência: 6.
+- Promessa: 6.
+- Luz: 7.
+- Graça: 9.
+- Raízes: 1.
+- Infantil: 2.
+
+Total: 31 peças publicadas.
+As contagens anteriores permanecem como registros históricos.

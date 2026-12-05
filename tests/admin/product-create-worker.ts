@@ -145,7 +145,7 @@ export default {
         }),
         400,
       )
-      results.push('Coleção Infantil desativada recusada.')
+      results.push('Coleção Infantil com material Pérolas recusada.')
 
       const createdResponse = await send(input)
       await expectStatus(createdResponse, 201)

@@ -1340,4 +1340,19 @@ Validação:
 - Utilizada uma cópia em public/images.
 - Imagem carregada na Home local.
 - Lint e build concluídos sem erros.
-- Publicação na prévia ainda pendente.
+- Foto aprovada na prévia e publicada em produção.
+- Imagem conferida no site oficial.
+
+### 2026-12-05 — Coleção Infantil validada localmente
+
+- Material definido como Cristais, com personalização de nomes.
+- Aprovados os modelos Azul e Transparente e Rosa e Transparente.
+- Foto azul e descrição curta aprovadas para o carrossel.
+- Regras de cadastro e publicação atualizadas.
+- Migração 0008 aplicada nos bancos locais do site e dos testes.
+- Testes da Infantil passaram, incluindo materiais incompatíveis,
+  requisitos de publicação e controle de versão.
+- Sexto card, controles e navegação conferidos localmente.
+- Formulário local oferece somente Cristais para Infantil.
+- Ativação na prévia e em produção ainda pendente.
+- Produtos infantis ainda não cadastrados nos bancos remotos.

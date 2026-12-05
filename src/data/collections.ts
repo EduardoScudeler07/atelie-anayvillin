@@ -49,4 +49,14 @@ export const collections: CollectionItem[] = [
     image: '/images/produtos/terco-raizes/terco-marrom.png',
     imageAlt: 'Terço de madeira marrom da coleção Raízes',
   },
+  {
+    slug: 'infantil',
+    name: 'Infantil',
+    description:
+      'Cristais e nomes especiais em terços personalizados para celebrar a fé e os laços de carinho desde a infância.',
+    image:
+      '/images/produtos/terco-infantil/terco-infantil-azul-transparente.png',
+    imageAlt:
+      'Terço infantil personalizado de cristais azuis e transparentes da coleção Infantil',
+  },
 ]

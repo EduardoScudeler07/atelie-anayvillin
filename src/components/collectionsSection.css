@@ -157,3 +157,23 @@
     height: 48px;
   }
 }
+
+.collections-controls {
+  min-width: 0;
+}
+
+.collections-arrow {
+  flex-shrink: 0;
+}
+
+.collections-indicators {
+  flex: 1;
+  min-width: 0;
+  max-width: 264px;
+}
+
+.collections-indicator {
+  flex: 1;
+  width: auto;
+  min-width: 24px;
+}

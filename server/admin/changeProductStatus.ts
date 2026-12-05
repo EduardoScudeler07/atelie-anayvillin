@@ -92,7 +92,7 @@ export async function changeProductStatus(
                 (c.slug IN ('essencia', 'promessa')
                   AND m.slug = 'perolas')
                 OR
-                (c.slug IN ('luz', 'graca')
+                (c.slug IN ('luz', 'graca', 'infantil')
                   AND m.slug = 'cristais')
                 OR
                 (c.slug = 'raizes'

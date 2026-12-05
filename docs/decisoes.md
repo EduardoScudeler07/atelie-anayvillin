@@ -1368,3 +1368,12 @@ Validação:
 - Combinações com Pérolas e Madeira não retornaram peças infantis.
 - Os dois modelos voltaram a rascunho ao final.
 - Ativação e cadastro em produção ainda pendentes.
+
+### 2026-12-05 — Banco de produção preparado para Infantil
+
+- Backup exportado para .private antes da migração.
+- Migração 0008 aplicada em produção com autorização.
+- Infantil ativa com a descrição aprovada.
+- Conferidas as 29 peças publicadas existentes.
+- Código validado na prévia aguarda publicação em produção.
+- Dois modelos infantis ainda não cadastrados em produção.

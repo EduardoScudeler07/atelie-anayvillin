@@ -41,7 +41,8 @@ em .wrangler/state, conforme as instruções do README.
 Coleções cadastradas:
 Essência, Promessa, Luz, Graça, Raízes e Infantil.
 
-Infantil permanece desativada e adiada.
+Infantil ativada pela migração 0008, com material Cristais.
+O cadastro dos modelos em produção é realizado separadamente.
 
 ### materiais
 
@@ -97,12 +98,11 @@ Não há exclusão ou reordenação de imagens pelo painel nesta versão.
 ## Compatibilidade entre coleção e material
 
 - Essência e Promessa: Pérolas.
-- Luz e Graça: Cristais.
+- Luz, Graça e Infantil: Cristais.
 - Raízes: Madeira.
 
 A compatibilidade é validada no servidor.
-Ativar Infantil no banco não substitui a revisão das regras e da interface
-necessárias para disponibilizar essa coleção futuramente.
+
 
 ## Publicação e consultas públicas
 
@@ -189,6 +189,7 @@ Não há exclusão automática desses arquivos nesta entrega.
 - 0005_tentativas_login.sql: controle de falhas.
 - 0006_reservas_login.sql: reservas.
 - 0007_envios_imagens.sql: acompanhamento dos uploads.
+- 0008_ativa_colecao_infantil.sql: ativação e descrição da Infantil.
 
 Essas migrações foram aplicadas nos ambientes de desenvolvimento,
 prévia e produção durante a implementação.

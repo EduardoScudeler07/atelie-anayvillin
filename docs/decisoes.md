@@ -1403,4 +1403,6 @@ Validação:
 - Lint, build e TypeScript das Functions passaram sem erros.
 - Galeria e indicador conferidos no ambiente local.
 - Navegação por toque e teclado conferida.
-- Validação na prévia e em produção ainda pendente.
+- Prévia e produção validadas: indicador no catálogo, navegação
+  pelas fotos e gesto de deslizar no celular funcionando.
+- Peças com foto única permanecem sem indicadores.

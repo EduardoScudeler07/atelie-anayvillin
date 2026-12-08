@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
+import ProductGallery from '../components/productGallery'
 import { useProductApi } from '../config/dataSource'
 import { createProductWhatsAppLink } from '../config/whatsapp'
 import { products } from '../data/products'
 import { getProductBySlug } from '../services/productsApi'
-import type { Product, ProductDetails } from '../types/product'
+import type {
+  Product,
+  ProductDetails,
+  ProductImage,
+} from '../types/product'
 import './productPage.css'
 
 const collectionLabels = {
@@ -52,11 +57,24 @@ function ProductMessage({
 function ProductContent({
   product,
   description,
+  images,
 }: {
   product: Product
   description?: string
+  images?: ProductImage[]
 }) {
   const collectionName = collectionLabels[product.collection]
+
+  const galleryImages =
+    images && images.length > 0
+      ? images
+      : [
+          {
+            url: product.image,
+            alt: product.imageAlt,
+            order: 0,
+          },
+        ]
 
   const whatsappLink = createProductWhatsAppLink({
     name: product.name,
@@ -72,11 +90,10 @@ function ProductContent({
 
       <div className="row g-4 align-items-start">
         <div className="col-12 col-md-6">
-          <img
-            className="product-page-image"
-            src={product.image}
-            alt={product.imageAlt}
-            decoding="async"
+          <ProductGallery
+            key={product.slug}
+            images={galleryImages}
+            productName={product.name}
           />
         </div>
 
@@ -124,9 +141,8 @@ function ProductContent({
                 </svg>
 
                 <span>Solicitar Encomenda</span>
-
-             
               </a>
+
               <p className="product-contact-note">
                 Converse sobre esta peça e as possibilidades
                 de personalização.
@@ -193,6 +209,7 @@ function RemoteProductPage({ slug }: { slug: string }) {
     <ProductContent
       product={state.product}
       description={state.product.description}
+      images={state.product.images}
     />
   )
 }

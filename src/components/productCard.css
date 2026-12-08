@@ -60,3 +60,18 @@
   outline-offset: 3px;
   border-radius: 3px;
 }
+
+.product-card-image-link {
+  position: relative;
+}
+
+.product-card-gallery-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  pointer-events: none;
+}

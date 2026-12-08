@@ -60,6 +60,19 @@ function parseProduct(value: unknown): Product {
     throw new Error('A resposta do catálogo contém dados inválidos.')
   }
 
+  const imageCount = value.quantidade_imagens
+
+  if (
+    imageCount !== undefined &&
+    (
+      typeof imageCount !== 'number' ||
+      !Number.isSafeInteger(imageCount) ||
+      imageCount < 1
+    )
+  ) {
+    throw new Error('A quantidade de fotos recebida é inválida.')
+  }
+
   return {
     id: value.slug,
     slug: value.slug,
@@ -68,6 +81,7 @@ function parseProduct(value: unknown): Product {
     materials: [value.material_slug],
     image: value.imagem_url,
     imageAlt: value.imagem_alt,
+    imageCount,
   }
 }
 

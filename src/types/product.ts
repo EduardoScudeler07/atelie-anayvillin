@@ -16,6 +16,7 @@ export type Product = {
   materials: Material[]
   image: string
   imageAlt: string
+  imageCount?: number
 }
 
 export type ProductImage = {

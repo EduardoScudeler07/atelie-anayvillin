@@ -1386,3 +1386,21 @@ Validação:
 - Páginas individuais, fotos, descrições e mensagens do WhatsApp
   conferidas no site oficial.
 - As 29 peças anteriores foram preservadas.
+
+### 2026-12-08 — Galeria pública de fotos das peças
+
+- Página da peça passa a exibir todas as fotos retornadas pela API,
+  preservando a ordem cadastrada e a capa como primeira imagem.
+- Navegação com setas minimalistas sem fundo, bolinhas abaixo da foto,
+  teclado e gesto de deslizar no celular.
+- Controles aparecem somente em peças com mais de uma foto.
+- Catálogo recebe a quantidade de imagens e mostra um ícone discreto,
+  sem texto ou fundo, nas peças com fotos adicionais.
+- Transição respeita a preferência por movimento reduzido.
+- Nenhuma migração de banco necessária.
+
+Validação:
+- Lint, build e TypeScript das Functions passaram sem erros.
+- Galeria e indicador conferidos no ambiente local.
+- Navegação por toque e teclado conferida.
+- Validação na prévia e em produção ainda pendente.

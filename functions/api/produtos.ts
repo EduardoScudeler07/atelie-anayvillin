@@ -12,6 +12,7 @@ type Produto = {
   material_slug: string
   imagem_url: string
   imagem_alt: string
+  quantidade_imagens: number
 }
 
 export const onRequest: PagesFunction<Env> = async ({
@@ -23,7 +24,10 @@ export const onRequest: PagesFunction<Env> = async ({
       { erro: 'Método não permitido.' },
       {
         status: 405,
-        headers: { Allow: 'GET' },
+        headers: {
+          Allow: 'GET',
+          'Cache-Control': 'no-store',
+        },
       },
     )
   }
@@ -39,7 +43,12 @@ export const onRequest: PagesFunction<Env> = async ({
          m.nome AS material,
          m.slug AS material_slug,
          i.url AS imagem_url,
-         i.texto_alternativo AS imagem_alt
+         i.texto_alternativo AS imagem_alt,
+         (
+           SELECT COUNT(*)
+           FROM produto_imagens fotos
+           WHERE fotos.produto_id = p.id
+         ) AS quantidade_imagens
        FROM produtos p
        JOIN colecoes c ON c.id = p.colecao_id
        JOIN materiais m ON m.id = p.material_id

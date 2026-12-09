@@ -1406,3 +1406,22 @@ Validação:
 - Prévia e produção validadas: indicador no catálogo, navegação
   pelas fotos e gesto de deslizar no celular funcionando.
 - Peças com foto única permanecem sem indicadores.
+
+### 2026-12-09 — Escolha de capa e remoção de fotos
+
+- Painel permite escolher a capa e retirar fotos de peças em rascunho.
+- A capa aparece primeiro na galeria e no catálogo.
+- Uma foto única assume automaticamente como capa.
+- Ao remover a capa, a próxima foto disponível assume seu lugar.
+- Remoção exige confirmação e preserva o arquivo no Cloudinary.
+- Peça sem fotos não pode ser publicada.
+- Alterações verificam a versão da peça para recusar ações antigas.
+- Nenhuma migração de banco necessária.
+
+Validação:
+- Lint, build e TypeScript das Functions passaram sem erros.
+- Testados localmente: troca e persistência da capa, cancelamento
+  da remoção, remoção da capa e substituição automática.
+- Remoção da última foto impede publicação.
+- Alteração em segunda aba com versão antiga recusada.
+- Validação na prévia e em produção ainda pendente.

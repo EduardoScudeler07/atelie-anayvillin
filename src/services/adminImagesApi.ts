@@ -153,3 +153,134 @@ export async function uploadAdminImage(
 
   return parseImage(payload.imagem)
 }
+
+export type AdminImageGallery = {
+  status: 'rascunho' | 'publicado' | 'arquivado'
+  updatedAt: string
+  images: AdminProductImage[]
+}
+
+export type AdminImageAction = 'definir-capa' | 'remover'
+
+function imageManagementPath(productId: string): string {
+  if (!/^[A-Za-z0-9_-]{1,100}$/.test(productId)) {
+    throw new Error('Identificador de peça inválido.')
+  }
+
+  return `/api/admin/produtos/${encodeURIComponent(productId)}/organizar-imagens`
+}
+
+function isImageVersion(value: unknown): value is string {
+  return (
+    typeof value === 'string' &&
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value)
+  )
+}
+
+export async function getAdminImageGallery(
+  productId: string,
+  signal?: AbortSignal,
+): Promise<AdminImageGallery> {
+  const response = await fetch(imageManagementPath(productId), {
+    credentials: 'same-origin',
+    cache: 'no-store',
+    signal,
+  })
+
+  if (response.status === 401) {
+    throw new AdminSessionExpiredError()
+  }
+
+  if (!response.ok) {
+    throw new Error('Não foi possível carregar as fotos.')
+  }
+
+  const payload: unknown = await response.json()
+
+  if (
+    !isObject(payload) ||
+    (
+      payload.status !== 'rascunho' &&
+      payload.status !== 'publicado' &&
+      payload.status !== 'arquivado'
+    ) ||
+    !isImageVersion(payload.atualizado_em) ||
+    !Array.isArray(payload.imagens)
+  ) {
+    throw new Error('Resposta de imagens inesperada.')
+  }
+
+  const images = payload.imagens.map(parseImage)
+
+  if (
+    new Set(images.map((image) => image.id)).size !== images.length ||
+    new Set(images.map((image) => image.order)).size !== images.length
+  ) {
+    throw new Error('Imagens ou posições duplicadas na resposta.')
+  }
+
+  return {
+    status: payload.status,
+    updatedAt: payload.atualizado_em,
+    images: images.sort((first, second) => first.order - second.order),
+  }
+}
+
+export async function manageAdminImage(
+  productId: string,
+  imageId: string,
+  action: AdminImageAction,
+  updatedAt: string,
+): Promise<void> {
+  if (
+    !/^[A-Za-z0-9_-]{1,100}$/.test(imageId) ||
+    !isImageVersion(updatedAt) ||
+    (action !== 'definir-capa' && action !== 'remover')
+  ) {
+    throw new Error('Recarregue as fotos antes de continuar.')
+  }
+
+  const response = await fetch(imageManagementPath(productId), {
+    method: 'POST',
+    credentials: 'same-origin',
+    cache: 'no-store',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Atelie-Admin': '1',
+      'If-Match': `"${updatedAt}"`,
+    },
+    body: JSON.stringify({
+      acao: action,
+      imagem_id: imageId,
+    }),
+  })
+
+  if (response.status === 401) {
+    throw new AdminSessionExpiredError()
+  }
+
+  const payload: unknown = await response.json().catch(() => null)
+
+  if (!response.ok) {
+    if (
+      isObject(payload) &&
+      typeof payload.erro === 'string' &&
+      payload.erro.length <= 300
+    ) {
+      throw new Error(payload.erro)
+    }
+
+    throw new Error(
+      'Não foi possível confirmar a alteração. Recarregue as fotos antes de tentar novamente.',
+    )
+  }
+
+  if (
+    !isObject(payload) ||
+    !isImageVersion(payload.atualizado_em)
+  ) {
+    throw new Error(
+      'Não foi possível confirmar a alteração. Recarregue as fotos antes de tentar novamente.',
+    )
+  }
+}
